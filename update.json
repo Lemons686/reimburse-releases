@@ -1,0 +1,15 @@
+{
+    "versionCode":  20500,
+    "versionName":  "2.5.0",
+    "apkUrl":  "https://raw.githubusercontent.com/Lemons686/reimburse-releases/main/reimburse-2.5.0.apk",
+    "apkUrlAlt":  "https://cdn.jsdelivr.net/gh/Lemons686/reimburse-releases@main/reimburse-2.5.0.apk",
+    "sha256":  "015830392b2a6070dae848c16fe31cef749415d95ae39a82d6f7e5ae3d0ca64e",
+    "size":  127820,
+    "publishedAt":  "2026-12-31",
+    "notes":  [
+                  "设置页新增「软件更新」：检查更新、下载并调起系统安装器覆盖升级",
+                  "启动时静默检查，有新版才提示；支持手动重新检查",
+                  "下载后校验 SHA-256、包名与版本号；首次安装需允许「安装未知应用」",
+                  "覆盖升级保留全部报销数据和设置"
+              ]
+}
