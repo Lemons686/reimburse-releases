@@ -39,4 +39,5 @@ App 不会静默安装：下载校验通过后由 Android 系统安装器弹窗�
 
 ## 当前版本
 
-- `2.5.0`（versionCode 20500）：首个带应用内更新器的版本，安装包 `reimburse-2.5.0-a9fdf5ba.apk`，SHA-256 `a9fdf5bac5b6e7ad9eee263d3fc29846e7a6468ab7559ecd6d9499f987adf709`。需要先手动安装一次，之后才能通过 App 检查更新。
+- **`2.5.2-test`（versionCode 20502，测试版）**：用于验证应用内检查更新、带更新内容的弹窗、下载校验和系统安装。安装包 `reimburse-2.5.2-test-d4179ae9.apk`，SHA-256 `d4179ae9dac62f6bac6d4cb71b06a2dec131a07e1c84022c6e80c2f2128824d3`。手机先装 2.5.1（或已装 2.5.0）后，打开 App 即可检测到它并弹出更新说明；点「立即更新」下载校验完成后点「立即安装」。测完后再发正式版。
+- `2.5.0`（versionCode 20500）：首个带应用内更新器的版本，安装包 `reimburse-2.5.0-a9fdf5ba.apk`，SHA-256 `a9fdf5bac5b6e7ad9eee263d3fc29846e7a6468ab7559ecd6d9499f987adf709`。保留作回退，当前 `update.json` 已指向 2.5.2-test。
