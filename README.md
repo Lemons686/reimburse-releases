@@ -4,8 +4,14 @@
 
 ## 给 App 用的地址
 
-- 更新清单：`https://raw.githubusercontent.com/Lemons686/reimburse-releases/main/update.json`
-- 备用镜像：`https://cdn.jsdelivr.net/gh/Lemons686/reimburse-releases@main/update.json`
+App 会按顺序尝试下面这些地址，任意一个成功即可：
+
+- GitHub API 原始内容（主）：`https://api.github.com/repos/Lemons686/reimburse-releases/contents/update.json?ref=main`
+- jsDelivr Fastly：`https://fastly.jsdelivr.net/gh/Lemons686/reimburse-releases@main/update.json`
+- jsDelivr Gcore：`https://gcore.jsdelivr.net/gh/Lemons686/reimburse-releases@main/update.json`
+- 官方 raw / cdn 兜底：`https://raw.githubusercontent.com/Lemons686/reimburse-releases/main/update.json`、`https://cdn.jsdelivr.net/gh/Lemons686/reimburse-releases@main/update.json`
+
+`apkUrl` / `apkUrlAlt` 当前分别指向 jsDelivr Gcore 节点和 GitHub API 原始内容。请求 GitHub API 时必须带 `Accept: application/vnd.github.raw+json`（App 已处理）。实测在当前网络下 raw.githubusercontent.com 与 cdn.jsdelivr.net 会被重置，所以不作为首选。
 
 App 启动时会静默检查一次；也可以在「设置 → 软件更新」里点「检查更新」。
 
@@ -15,8 +21,8 @@ App 启动时会静默检查一次；也可以在「设置 → 软件更新」�
 | --- | --- |
 | `versionCode` | 整数，必须大于手机上当前安装版本的 versionCode 才会更新（2.5.0 = 20500） |
 | `versionName` | 展示给用户的版本名 |
-| `apkUrl` | 新 APK 的 HTTPS 下载地址，仅允许 GitHub / jsDelivr 域名 |
-| `apkUrlAlt` | 可选备用地址，主地址下载失败时自动重试 |
+| `apkUrl` | 新 APK 的 HTTPS 下载地址，仅允许 GitHub / jsDelivr 域名；建议优先填实测可用的 gcore/fastly 节点 |
+| `apkUrlAlt` | 可选备用地址，主地址下载失败时自动重试；建议填 GitHub API contents 原始内容地址 |
 | `sha256` | APK 的 SHA-256（小写十六进制），App 下载后会校验，不一致直接丢弃 |
 | `size` | APK 字节数，用于下载进度与完整性检查 |
 | `publishedAt` | 发布日期 |

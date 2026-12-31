@@ -1,9 +1,9 @@
 {
     "versionCode":  20500,
     "versionName":  "2.5.0",
-    "apkUrl":  "https://raw.githubusercontent.com/Lemons686/reimburse-releases/main/reimburse-2.5.0.apk",
-    "apkUrlAlt":  "https://cdn.jsdelivr.net/gh/Lemons686/reimburse-releases@main/reimburse-2.5.0.apk",
-    "sha256":  "015830392b2a6070dae848c16fe31cef749415d95ae39a82d6f7e5ae3d0ca64e",
+    "apkUrl":  "https://gcore.jsdelivr.net/gh/Lemons686/reimburse-releases@main/reimburse-2.5.0.apk",
+    "apkUrlAlt":  "https://api.github.com/repos/Lemons686/reimburse-releases/contents/reimburse-2.5.0.apk?ref=main",
+    "sha256":  "81ae07e351864c76350cddef0863242aa1a992c90f53ef50a55e28d66d8ebed3",
     "size":  127820,
     "publishedAt":  "2026-12-31",
     "notes":  [
