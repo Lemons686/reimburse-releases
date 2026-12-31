@@ -11,7 +11,7 @@ App 会按顺序尝试下面这些地址，任意一个成功即可：
 - jsDelivr Gcore：`https://gcore.jsdelivr.net/gh/Lemons686/reimburse-releases@main/update.json`
 - 官方 raw / cdn 兜底：`https://raw.githubusercontent.com/Lemons686/reimburse-releases/main/update.json`、`https://cdn.jsdelivr.net/gh/Lemons686/reimburse-releases@main/update.json`
 
-`apkUrl` / `apkUrlAlt` 当前分别指向 jsDelivr Gcore 节点和 GitHub API 原始内容。请求 GitHub API 时必须带 `Accept: application/vnd.github.raw+json`（App 已处理）。实测在当前网络下 raw.githubusercontent.com 与 cdn.jsdelivr.net 会被重置，所以不作为首选。
+`apkUrl` 当前指向 GitHub API 原始内容（地址带 `&v=版本标识` 绕过缓存），`apkUrlAlt` 指向 jsDelivr Gcore 节点。请求 GitHub API 时必须带 `Accept: application/vnd.github.raw+json`（App 已处理）。实测在当前网络下 raw.githubusercontent.com 与 cdn.jsdelivr.net 会被重置，所以不作为首选。APK 文件名带内容哈希前 8 位（例如 `reimburse-2.5.0-a9fdf5ba.apk`），保证 CDN 不会把旧构建缓存当成新版本。
 
 App 启动时会静默检查一次；也可以在「设置 → 软件更新」里点「检查更新」。
 
@@ -31,12 +31,12 @@ App 启动时会静默检查一次；也可以在「设置 → 软件更新」�
 ## 每次发新版的流程
 
 1. 在私有源码仓库升 `version.txt`，重新构建并签名 APK（包名 `com.dsh.reimburse`，沿用同一个签名密钥）。
-2. 把新的 APK 放到本仓库，文件名带版本号，例如 `reimburse-2.5.1.apk`。
-3. 更新 `update.json`：`versionCode`、`versionName`、`apkUrl`、`apkUrlAlt`、`sha256`、`size`、`publishedAt`、`notes`。
+2. 把新的 APK 放到本仓库，文件名带版本号和内容哈希前 8 位，例如 `reimburse-2.5.1-<sha256前8位>.apk`，不要复用旧文件名。
+3. 更新 `update.json`：`versionCode`、`versionName`、`apkUrl`（GitHub API 原始内容，带 `&v=<哈希前8位>`）、`apkUrlAlt`（Gcore jsDelivr）、`sha256`、`size`、`publishedAt`、`notes`。
 4. 提交并推送本仓库。旧版 App 下次检查时会发现新版本并提示下载安装。
 
 App 不会静默安装：下载校验通过后由 Android 系统安装器弹窗，用户点「安装」才会覆盖升级；首次需要允许「安装未知应用」。报销数据和设置保留在手机本地，升级不会清空。
 
 ## 当前版本
 
-- `2.5.0`（versionCode 20500）：首个带应用内更新器的版本。需要先手动安装一次，之后才能通过 App 检查更新。
+- `2.5.0`（versionCode 20500）：首个带应用内更新器的版本，安装包 `reimburse-2.5.0-a9fdf5ba.apk`，SHA-256 `a9fdf5bac5b6e7ad9eee263d3fc29846e7a6468ab7559ecd6d9499f987adf709`。需要先手动安装一次，之后才能通过 App 检查更新。
