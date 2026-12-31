@@ -1,13 +1,13 @@
 {
   "versionCode": 20502,
   "versionName": "2.5.2-test",
-  "apkUrl": "https://api.github.com/repos/Lemons686/reimburse-releases/contents/reimburse-2.5.2-test-d4179ae9.apk?ref=main&v=d4179ae9",
-  "apkUrlAlt": "https://gcore.jsdelivr.net/gh/Lemons686/reimburse-releases@main/reimburse-2.5.2-test-d4179ae9.apk",
-  "sha256": "d4179ae9dac62f6bac6d4cb71b06a2dec131a07e1c84022c6e80c2f2128824d3",
+  "apkUrl": "https://api.github.com/repos/Lemons686/reimburse-releases/contents/reimburse-2.5.2-test-fb47849d.apk?ref=main&v=fb47849d",
+  "apkUrlAlt": "https://gcore.jsdelivr.net/gh/Lemons686/reimburse-releases@main/reimburse-2.5.2-test-fb47849d.apk",
+  "sha256": "fb47849d5dfd6a9d3f3b87da07970c3e16896c3383f43781d802449ec41a85e7",
   "size": 127820,
   "publishedAt": "2026-12-31",
   "notes": [
-    "【测试版】用于验证应用内检查更新、更新内容弹窗、下载校验与系统安装完整流程",
+    "【测试版更新】修复下载校验完成后误删新安装包的问题，现在可以直接调起系统安装",
     "发现新版本时弹窗展示更新说明、安装包大小和发布日期，可点「立即更新」",
     "下载并通过 SHA-256 校验后再次弹窗，点「立即安装」交给系统覆盖升级",
     "测试版版本名显示为 2.5.2-test，验证通过后会发布正式版本"
